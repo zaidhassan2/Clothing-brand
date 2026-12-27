@@ -1,0 +1,30 @@
+:root {
+  --bg: #ece7e2;
+  --surface: #e4ded7;
+  --ink: #14171c;
+  --accent: #a4161a;
+  --muted: #6f6a65;
+  --hairline: #bdb6af;
+
+  --font-display: 'Archivo Condensed', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --header-height: 68px;
+  --page-gutter: clamp(16px, 3vw, 40px);
+
+  --label-size: 11px;
+  --label-tracking: 0.14em;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --z-rail: 10;
+  --z-lifted: 30;
+  --z-panel: 35;
+  --z-tote-back: 38;
+  --z-flying-garment: 40;
+  --z-tote-front: 45;
+  --z-header: 60;
+  --z-menu: 70;
+  --z-cursor: 90;
+}
