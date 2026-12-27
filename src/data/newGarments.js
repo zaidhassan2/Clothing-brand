@@ -1,8 +1,8 @@
 const make = (n, department, category, name, price, fabric, shortDetails, extra = {}) => ({
   id: `rail-${n}`,
-  frontImage: `rail-${n}.png`,
-  backImage: `rail-${n}-back.png`,
-  hangerImage: 'hanger.png',
+  frontImage: `rail-${n}.webp`,
+  backImage: `rail-${n}-back.webp`,
+  hangerImage: 'hanger.webp',
   hangerOffset: { x: 0, y: 15 },
   category,
   department,
@@ -17,7 +17,7 @@ const make = (n, department, category, name, price, fabric, shortDetails, extra 
   ...extra,
 });
 
-const clip = { hangerImage: 'hanger-clip.png', hangerOffset: { x: 0, y: 19 } };
+const clip = { hangerImage: 'hanger-clip.webp', hangerOffset: { x: 0, y: 19 } };
 
 export const NEW_GARMENTS = [
   make('09', 'men', "Men's Jeans", 'Mid Blue Straight Jeans', 98, '100% Cotton Denim', 'Straight leg, five pockets', clip),

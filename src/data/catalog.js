@@ -2,17 +2,17 @@ import { NEW_GARMENTS } from './newGarments.js';
 
 export const SHARED_ASSETS = {
   hanger: {
-    file: 'hanger.png',
+    file: 'hanger.webp',
     alt: 'Empty wooden hanger',
     label: 'Wooden Hanger',
   },
   hangerClip: {
-    file: 'hanger-clip.png',
+    file: 'hanger-clip.webp',
     alt: 'Empty wooden clip hanger',
     label: 'Clip Hanger',
   },
   tote: {
-    file: 'tote.png',
+    file: 'tote.webp',
     alt: 'Plain canvas tote bag',
     label: 'Canvas Tote',
   },
@@ -21,9 +21,9 @@ export const SHARED_ASSETS = {
 export const GARMENTS = [
   {
     id: 'rail-01',
-    frontImage: 'rail-01.png',
-    backImage: 'rail-01-back.png',
-    hangerImage: 'hanger.png',
+    frontImage: 'rail-01.webp',
+    backImage: 'rail-01-back.webp',
+    hangerImage: 'hanger.webp',
     hangerOffset: { x: 0, y: 15 },
     category: "Men's Jacket",
     department: 'men',
@@ -39,9 +39,9 @@ export const GARMENTS = [
   },
   {
     id: 'rail-02',
-    frontImage: 'rail-02.png',
-    backImage: 'rail-02-back.png',
-    hangerImage: 'hanger.png',
+    frontImage: 'rail-02.webp',
+    backImage: 'rail-02-back.webp',
+    hangerImage: 'hanger.webp',
     hangerOffset: { x: 0, y: 15 },
     category: "Men's Shirt",
     department: 'men',
@@ -57,9 +57,9 @@ export const GARMENTS = [
   },
   {
     id: 'rail-03',
-    frontImage: 'rail-03.png',
-    backImage: 'rail-03-back.png',
-    hangerImage: 'hanger.png',
+    frontImage: 'rail-03.webp',
+    backImage: 'rail-03-back.webp',
+    hangerImage: 'hanger.webp',
     hangerOffset: { x: 0, y: 15 },
     category: "Men's Kurta",
     department: 'men',
@@ -75,9 +75,9 @@ export const GARMENTS = [
   },
   {
     id: 'rail-04',
-    frontImage: 'rail-04.png',
-    backImage: 'rail-04-back.png',
-    hangerImage: 'hanger.png',
+    frontImage: 'rail-04.webp',
+    backImage: 'rail-04-back.webp',
+    hangerImage: 'hanger.webp',
     hangerOffset: { x: 0, y: 16 },
     category: "Women's Kurti",
     department: 'women',
@@ -93,9 +93,9 @@ export const GARMENTS = [
   },
   {
     id: 'rail-05',
-    frontImage: 'rail-05.png',
-    backImage: 'rail-05-back.png',
-    hangerImage: 'hanger.png',
+    frontImage: 'rail-05.webp',
+    backImage: 'rail-05-back.webp',
+    hangerImage: 'hanger.webp',
     hangerOffset: { x: 0, y: 16 },
     category: "Women's Sweater",
     department: 'women',
@@ -111,9 +111,9 @@ export const GARMENTS = [
   },
   {
     id: 'rail-06',
-    frontImage: 'rail-06.png',
-    backImage: 'rail-06-back.png',
-    hangerImage: 'hanger-clip.png',
+    frontImage: 'rail-06.webp',
+    backImage: 'rail-06-back.webp',
+    hangerImage: 'hanger-clip.webp',
     hangerOffset: { x: 0, y: 19 },
     category: "Women's Trousers",
     department: 'women',
@@ -129,9 +129,9 @@ export const GARMENTS = [
   },
   {
     id: 'rail-07',
-    frontImage: 'rail-07.png',
-    backImage: 'rail-07-back.png',
-    hangerImage: 'hanger.png',
+    frontImage: 'rail-07.webp',
+    backImage: 'rail-07-back.webp',
+    hangerImage: 'hanger.webp',
     hangerOffset: { x: 0, y: 15 },
     category: "Boys' Hoodie",
     department: 'kids',
@@ -147,9 +147,9 @@ export const GARMENTS = [
   },
   {
     id: 'rail-08',
-    frontImage: 'rail-08.png',
-    backImage: 'rail-08-back.png',
-    hangerImage: 'hanger.png',
+    frontImage: 'rail-08.webp',
+    backImage: 'rail-08-back.webp',
+    hangerImage: 'hanger.webp',
     hangerOffset: { x: 0, y: 16 },
     category: "Girls' Frock",
     department: 'kids',
@@ -175,7 +175,7 @@ export const CATEGORIES = [
   {
     id: 'men',
     title: 'Men',
-    models: [{ file: 'model-men.png', alt: 'Adult man wearing an olive jacket and dark trousers' }],
+    models: [{ file: 'model-men.webp', alt: 'Adult man wearing an olive jacket and dark trousers' }],
     groups: [
       {
         title: 'Tops',
@@ -194,7 +194,7 @@ export const CATEGORIES = [
   {
     id: 'women',
     title: 'Women',
-    models: [{ file: 'model-women.png', alt: 'Adult woman wearing a cream kurti and green trousers' }],
+    models: [{ file: 'model-women.webp', alt: 'Adult woman wearing a cream kurti and green trousers' }],
     groups: [
       {
         title: 'Tops',
@@ -214,8 +214,8 @@ export const CATEGORIES = [
     id: 'kids',
     title: 'Kids',
     models: [
-      { file: 'model-boys.png', alt: 'Young boy wearing a navy hoodie and jeans' },
-      { file: 'model-girls.png', alt: 'Young girl wearing a dusty rose frock' },
+      { file: 'model-boys.webp', alt: 'Young boy wearing a navy hoodie and jeans' },
+      { file: 'model-girls.webp', alt: 'Young girl wearing a dusty rose frock' },
     ],
     tabs: [
       {
@@ -263,8 +263,8 @@ export const LOOK_KITS = [
     id: 'look-men',
     label: 'Men',
     seenOn: 'him',
-    frontImage: 'model-men.png',
-    backImage: 'model-men-back.png',
+    frontImage: 'model-men.webp',
+    backImage: 'model-men-back.webp',
     alt: 'Model wearing the olive utility jacket and rust overshirt',
     garmentIds: ['rail-01', 'rail-02'],
     kitDiscount: 20,
@@ -273,8 +273,8 @@ export const LOOK_KITS = [
     id: 'look-women',
     label: 'Women',
     seenOn: 'her',
-    frontImage: 'model-women.png',
-    backImage: 'model-women-back.png',
+    frontImage: 'model-women.webp',
+    backImage: 'model-women-back.webp',
     alt: 'Model wearing the cream embroidered kurti, oatmeal knit sweater, and dark green wide-leg trousers',
     garmentIds: ['rail-04', 'rail-05', 'rail-06'],
     kitDiscount: 28,
@@ -283,8 +283,8 @@ export const LOOK_KITS = [
     id: 'look-boys',
     label: 'Boys',
     seenOn: 'him',
-    frontImage: 'model-boys.png',
-    backImage: 'model-boys-back.png',
+    frontImage: 'model-boys.webp',
+    backImage: 'model-boys-back.webp',
     alt: 'Young boy wearing the navy hoodie',
     garmentIds: ['rail-07'],
     kitDiscount: 6,
@@ -293,8 +293,8 @@ export const LOOK_KITS = [
     id: 'look-girls',
     label: 'Girls',
     seenOn: 'her',
-    frontImage: 'model-girls.png',
-    backImage: 'model-girls-back.png',
+    frontImage: 'model-girls.webp',
+    backImage: 'model-girls-back.webp',
     alt: 'Young girl wearing the dusty rose cotton frock',
     garmentIds: ['rail-08'],
     kitDiscount: 8,

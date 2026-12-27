@@ -122,7 +122,7 @@ export default function ShopByCategory({
                       file={model.file}
                       alt={model.alt}
                       variant="model"
-                      label={model.file.replace('.png', '').replace('model-', '')}
+                      label={model.file.replace('.webp', '').replace('model-', '')}
                     />
                   </div>
                 ))}
@@ -209,7 +209,7 @@ export default function ShopByCategory({
                             <img
                               className="category-thumb"
                               alt=""
-                              src={`/images/rail-${THUMBS[`${selectedCategory.id === 'kids' ? kidsTab : selectedCategory.id}:${item}`]}.png`}
+                              src={`/images/rail-${THUMBS[`${selectedCategory.id === 'kids' ? kidsTab : selectedCategory.id}:${item}`]}.webp`}
                             />
                           )}
                           {item}
