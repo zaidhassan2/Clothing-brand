@@ -186,8 +186,9 @@ export default function ShopTheLook({
       files.add(kit.frontImage);
       files.add(kit.backImage);
     });
-    Object.values(WORN_IMAGES_BY_GARMENT).forEach(([front]) => {
+    Object.values(WORN_IMAGES_BY_GARMENT).forEach(([front, back]) => {
       if (front) files.add(front);
+      if (back) files.add(back);
     });
     files.forEach((file) => {
       const img = new window.Image();
@@ -880,8 +881,9 @@ export default function ShopTheLook({
               const isBack = Boolean(backViewByKit[kit.id]);
               const isCenter = index === activeIndex;
               const selectedTryOnId = tryOnIdByKit[kit.id] || kit.garmentIds[0];
-              const [wornFront] = getWornImages(selectedTryOnId);
-              const frontFile = wornFront || kit.frontImage;
+              const [wornFront, wornBack] = getWornImages(selectedTryOnId);
+              const frontFile = wornFront && !missingWornFiles.has(wornFront) ? wornFront : kit.frontImage;
+              const backFile = wornBack && !missingWornFiles.has(wornBack) ? wornBack : kit.backImage;
 
               return (
                 <div
@@ -931,11 +933,12 @@ export default function ShopTheLook({
                           className={`look-model-face look-model-face--back-fade${isBack ? '' : ' is-hidden'}`}
                           aria-hidden={!isBack}
                         >
-                          <AssetFrame
-                            file={kit.backImage}
+                          <CrossFadeModelFace
+                            file={backFile}
+                            fallbackFile={kit.backImage}
                             alt={`${kit.label} model back view`}
-                            variant="model"
                             label={`${kit.label} (Back)`}
+                            reducedMotion={reducedMotion}
                           />
                         </div>
                       </div>
@@ -956,11 +959,12 @@ export default function ShopTheLook({
                           />
                         </div>
                         <div className="look-model-3d-face look-model-3d-face--back">
-                          <AssetFrame
-                            file={kit.backImage}
+                          <CrossFadeModelFace
+                            file={backFile}
+                            fallbackFile={kit.backImage}
                             alt={`${kit.label} model back view`}
-                            variant="model"
                             label={`${kit.label} (Back)`}
+                            reducedMotion={reducedMotion}
                           />
                         </div>
                       </div>
