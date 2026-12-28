@@ -269,6 +269,31 @@ body::before {
   .detail-panel .size-row { margin-bottom: 12px; }
   .detail-actions { margin-bottom: 10px; }
 }
+/* Phones and tablets: "Try on" sits directly under the model */
+@media (max-width: 1024px) {
+  .look-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .look-panel,
+  .look-panel-body,
+  .look-tryon { min-width: 0; }
+  .look-tryon {
+    margin-top: 0;
+    padding: 0 0 12px;
+    border-top: 0;
+  }
+  /* one swipeable row, so the model stays on screen while choosing */
+  .look-tryon-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 3px 0 6px;
+    scrollbar-width: none;
+  }
+  .look-tryon-row::-webkit-scrollbar { display: none; }
+  .look-tryon-chip { flex: 0 0 auto; }
+}
+
 /* Short screens: drop the long description so the buttons stay visible */
 @media (min-width: 768px) and (max-height: 720px) {
   .detail-description,

@@ -841,6 +841,42 @@ export default function ShopTheLook({
       ? 'Added'
       : 'Add the whole kit';
 
+  // Phones and tablets: "Try on" goes straight after the model. Desktop: inside the panel.
+  const isStacked = viewportWidth <= 1024;
+  const tryOnBlock = (
+    <div className="look-tryon" aria-label={`Try on pieces for ${activeKit.label}`}>
+      <p className="eyebrow muted look-tryon-label">Try on</p>
+      <div className="look-tryon-row">
+        {tryOnGarments.map((garment) => {
+          const activeTryOnId = tryOnIdByKit[activeKit.id] || activeKit.garmentIds[0];
+          const isActiveLook = activeTryOnId === garment.id;
+          return (
+            <button
+              key={garment.id}
+              type="button"
+              aria-pressed={isActiveLook}
+              className={`look-tryon-chip${isActiveLook ? ' is-selected' : ''}`}
+              onClick={() => {
+                setTryOnIdByKit((prev) => ({
+                  ...prev,
+                  [activeKit.id]: garment.id,
+                }));
+                if (backViewByKit[activeKit.id]) {
+                  resetModelToFront(activeIndex, true);
+                }
+              }}
+            >
+              <span className="look-tryon-thumb" aria-hidden="true">
+                <img src={`/images/${garment.frontImage}`} alt="" loading="eager" />
+              </span>
+              <span className="look-tryon-name">{garment.name}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   return (
     <section
       id="shop-the-look"
@@ -987,6 +1023,8 @@ export default function ShopTheLook({
           </div>
         </div>
 
+        {isStacked && tryOnBlock}
+
         {/* Right: Matching pieces, mini-rail & bottom kit bar */}
         <div className="look-panel">
           <div ref={panelRef} className="look-panel-body">
@@ -1067,42 +1105,7 @@ export default function ShopTheLook({
               })}
             </div>
 
-            {/* Try on: all items for the current model */}
-            <div className="look-tryon" aria-label={`Try on pieces for ${activeKit.label}`}>
-              <p className="eyebrow muted look-tryon-label">Try on</p>
-              <div className="look-tryon-row">
-                {tryOnGarments.map((garment) => {
-                  const activeTryOnId = tryOnIdByKit[activeKit.id] || activeKit.garmentIds[0];
-                  const isActiveLook = activeTryOnId === garment.id;
-                  return (
-                    <button
-                      key={garment.id}
-                      type="button"
-                      aria-pressed={isActiveLook}
-                      className={`look-tryon-chip${isActiveLook ? ' is-selected' : ''}`}
-                      onClick={() => {
-                        setTryOnIdByKit((prev) => ({
-                          ...prev,
-                          [activeKit.id]: garment.id,
-                        }));
-                        if (backViewByKit[activeKit.id]) {
-                          resetModelToFront(activeIndex, true);
-                        }
-                      }}
-                    >
-                      <span className="look-tryon-thumb" aria-hidden="true">
-                        <img
-                          src={`/images/${garment.frontImage}`}
-                          alt=""
-                          loading="eager"
-                        />
-                      </span>
-                      <span className="look-tryon-name">{garment.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            {!isStacked && tryOnBlock}
 
             {/* Small rail below piece columns */}
             <div className="look-mini-rail">
