@@ -1,20 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { getWornImages } from '../data/wornLooks.js';
+import Turntable from './Turntable.jsx';
 import './WornPreview.css';
 
-export default function WornPreview({ garment, isBack, busy }) {
+export default function WornPreview({ garment, isBack, busy, onFace }) {
   const [showGarment, setShowGarment] = useState(false);
   const [missing, setMissing] = useState(false);
   const [front, back] = getWornImages(garment.id);
-  const file = isBack ? back : front;
 
   useEffect(() => {
     setShowGarment(false);
-  }, [garment.id]);
-
-  useEffect(() => {
     setMissing(false);
-  }, [file]);
+  }, [garment.id]);
 
   if (busy || missing) return null;
 
@@ -22,11 +19,14 @@ export default function WornPreview({ garment, isBack, busy }) {
     <>
       {!showGarment && (
         <div className="worn-preview">
-          <img
-            key={file}
-            src={`/images/${file}`}
-            alt={`Model wearing ${garment.name}`}
+          <Turntable
+            key={garment.id}
+            front={front}
+            back={back}
+            isBack={isBack}
+            onFace={onFace}
             onError={() => setMissing(true)}
+            alt={`Model wearing ${garment.name}`}
           />
         </div>
       )}

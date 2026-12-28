@@ -317,9 +317,6 @@ export default function ClothesRail({
 
   // Page load entrance animation
   useLayoutEffect(() => {
-    if (inspectRef.current.hasRunLoad) return;
-    inspectRef.current.hasRunLoad = true;
-
     const slots = slotRefs.current.filter(Boolean);
     const inners = slotInnerRefs.current.filter(Boolean);
     const heading = headingRef.current;
@@ -1329,7 +1326,19 @@ export default function ClothesRail({
         )}
 
         {selectedGarment && (
-          <WornPreview garment={selectedGarment} isBack={isBackView} busy={addPhase !== 'idle'} />
+          <WornPreview
+            garment={selectedGarment}
+            isBack={isBackView}
+            busy={addPhase !== 'idle'}
+            onFace={(back) => {
+              // keep the garment card and the button label in step with the model
+              setIsBackView(back);
+              inspectRef.current.rotationY = back ? 180 : 0;
+              if (liftedCardRef.current) {
+                gsap.set(liftedCardRef.current, { rotationY: back ? 180 : 0 });
+              }
+            }}
+          />
         )}
 
         {/* Right Product Detail Panel */}

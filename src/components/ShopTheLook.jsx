@@ -8,6 +8,7 @@ import {
   WORN_IMAGES_BY_GARMENT,
 } from '../data/wornLooks.js';
 import AssetFrame from './AssetFrame.jsx';
+import Turntable from './Turntable.jsx';
 import { ToteBackLayer, ToteFrontLayer, useToteAssetStatus } from './ToteVisual.jsx';
 
 const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four'];
@@ -942,6 +943,16 @@ export default function ShopTheLook({
                           />
                         </div>
                       </div>
+                    ) : isCenter ? (
+                      <Turntable
+                        front={frontFile}
+                        back={backFile}
+                        isBack={isBack}
+                        onFace={(back) =>
+                          setBackViewByKit((prev) => ({ ...prev, [kit.id]: back }))
+                        }
+                        alt={kit.alt}
+                      />
                     ) : (
                       <div
                         ref={(el) => {
