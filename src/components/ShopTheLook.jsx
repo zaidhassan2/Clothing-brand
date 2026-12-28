@@ -9,6 +9,7 @@ import {
 } from '../data/wornLooks.js';
 import AssetFrame from './AssetFrame.jsx';
 import Turntable from './Turntable.jsx';
+import { getBag, moveIntoBag } from '../effects/flyToTote.js';
 import { ToteBackLayer, ToteFrontLayer, useToteAssetStatus } from './ToteVisual.jsx';
 
 const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four'];
@@ -677,10 +678,8 @@ export default function ShopTheLook({
 
       setFlyingItems(measured);
 
-      const toteWidth = toteBack.offsetWidth || 240;
       const toteHeight = toteBack.offsetHeight || 252;
-      const toteRestTop = window.innerHeight - toteHeight + 12;
-      const toteCenterX = window.innerWidth / 2;
+      const bag = getBag(toteBack);
 
       window.requestAnimationFrame(() => {
         const tl = gsap.timeline();
@@ -707,13 +706,11 @@ export default function ShopTheLook({
 
           const startX = item.left;
           const startY = item.top;
-          const endScale = clamp((toteWidth * 0.56) / item.width, 0.55, 1.05);
-          const endCenterX = toteCenterX + (idx - (measured.length - 1) / 2) * 20;
-          const endCenterY = toteRestTop + toteHeight * 0.56;
-          const endX = endCenterX - item.width / 2;
-          const endY = endCenterY - item.height / 2;
-          const ctrlX = (startX + item.width / 2 + endCenterX) / 2 - (idx % 2 === 0 ? 40 : -34);
-          const ctrlY = Math.min(startY, toteRestTop) - 42;
+          const from = { x: startX, y: startY, width: item.width, height: item.height };
+          const path = {
+            offsetX: (idx - (measured.length - 1) / 2) * 20,
+            tilt: idx % 2 === 0 ? -15 : 15,
+          };
           const staggerStart = 0.14 + idx * 0.14;
 
           gsap.set(flyEl, {
@@ -731,23 +728,15 @@ export default function ShopTheLook({
             arc,
             {
               t: 1,
-              duration: 0.68,
-              ease: 'power2.inOut',
-              onUpdate: () => {
-                const t = arc.t;
-                const inv = 1 - t;
-                const bx = inv * inv * startX + 2 * inv * t * ctrlX + t * t * endX;
-                const by = inv * inv * startY + 2 * inv * t * ctrlY + t * t * endY;
-                const tilt = (idx % 2 === 0 ? -15 : 15) * Math.sin(t * Math.PI);
-                const sc = 1 + (endScale - 1) * t;
-                flyEl.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
-              },
+              duration: 0.85,
+              ease: 'power1.inOut',
+              onUpdate: () => moveIntoBag(flyEl, arc.t, from, bag, path),
             },
             staggerStart
           );
         });
 
-        const lastLanding = 0.14 + (measured.length - 1) * 0.14 + 0.66;
+        const lastLanding = 0.14 + (measured.length - 1) * 0.14 + 0.83;
 
         // 3. Soft catch bounce
         tl.to(

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { GARMENTS } from '../data/catalog.js';
 import { formatPrice } from '../config.js';
+import { tossIntoTote } from '../effects/flyToTote.js';
 import './showcase.css';
 
 const FILTERS = [
@@ -13,11 +14,21 @@ const FIRST_COUNT = 8;
 
 function ProductCard({ garment, added, onAdd }) {
   const [size, setSize] = useState(garment.defaultSize);
+  const [adding, setAdding] = useState(false);
+  const pictureRef = useRef(null);
+
+  const handleAdd = () => {
+    setAdding(true);
+    tossIntoTote(pictureRef.current, () => {
+      setAdding(false);
+      onAdd(garment.id, size);
+    });
+  };
 
   return (
     <li className="product-card">
       <div className="product-media">
-        <img src={`/images/${garment.frontImage}`} alt={garment.name} loading="lazy" />
+        <img ref={pictureRef} src={`/images/${garment.frontImage}`} alt={garment.name} loading="lazy" />
         <img className="product-media-back" src={`/images/${garment.backImage}`} alt="" loading="lazy" />
       </div>
       <p className="product-category">{garment.category}</p>
@@ -40,10 +51,10 @@ function ProductCard({ garment, added, onAdd }) {
         <button
           type="button"
           className={`btn-flat btn-primary product-add${added ? ' is-added' : ''}`}
-          disabled={added}
-          onClick={() => onAdd(garment.id, size)}
+          disabled={added || adding}
+          onClick={handleAdd}
         >
-          {added ? 'Added' : 'Add to tote'}
+          {added ? 'Added' : adding ? 'Adding' : 'Add to tote'}
         </button>
       </div>
     </li>

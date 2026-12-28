@@ -149,6 +149,8 @@
 .product-add { flex: 1; min-width: 0; height: 40px; padding: 0 8px; }
 .collection-more { display: block; margin: 32px auto 0; padding: 0 28px; }
 
+.flying-picture { width: 100%; height: 100%; object-fit: contain; }
+
 /* Opening a garment on the rail scrolls the rail fully into view */
 .rail-section { scroll-margin-top: var(--header-height); }
 

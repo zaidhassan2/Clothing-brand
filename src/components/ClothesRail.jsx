@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { SITE_CONFIG, formatPrice } from '../config.js';
 import { GARMENTS, SHARED_ASSETS } from '../data/catalog.js';
 import AssetFrame from './AssetFrame.jsx';
+import { getBag, moveIntoBag } from '../effects/flyToTote.js';
 import WornPreview from './WornPreview.jsx';
 import { ToteBackLayer, ToteFrontLayer, useToteAssetStatus } from './ToteVisual.jsx';
 
@@ -720,7 +721,6 @@ export default function ClothesRail({
     const garmentEl = liftedGarmentRef.current;
     const toteBack = toteBackRef.current;
     const toteFront = toteFrontRef.current;
-    const isMobile = window.innerWidth < 768;
 
     setAddPhase('adding');
 
@@ -739,10 +739,7 @@ export default function ClothesRail({
 
     const garmentImgEl = garmentEl.querySelector('.asset-frame') || garmentEl;
     const garmentRect = garmentImgEl.getBoundingClientRect();
-    const toteWidth = toteBack.offsetWidth || 240;
     const toteHeight = toteBack.offsetHeight || 252;
-    const toteRestTop = window.innerHeight - toteHeight + 12;
-    const toteCenterX = window.innerWidth / 2;
 
     setFlyingGarment({
       garment: selectedGarment,
@@ -774,16 +771,8 @@ export default function ClothesRail({
         transformOrigin: '50% 50%',
       });
 
-      const endScale = clamp((toteWidth * 0.62) / garmentRect.width, 0.34, 0.56);
-      const endCenterX = toteCenterX;
-      // Drop into top opening right behind front lip (34% down from tote top)
-      const endCenterY = toteRestTop + toteHeight * 0.56;
-      const endX = endCenterX - garmentRect.width / 2;
-      const endY = endCenterY - garmentRect.height / 2;
-
-      const startCenterX = startX + garmentRect.width / 2;
-      const ctrlX = (startCenterX + endCenterX) / 2 - (isMobile ? 28 : 48);
-      const ctrlY = Math.min(startY, toteRestTop) - 36;
+      const bag = getBag(toteBack);
+      const from = { x: startX, y: startY, width: garmentRect.width, height: garmentRect.height };
 
       const arc = { t: 0 };
       const tl = gsap.timeline();
@@ -803,22 +792,14 @@ export default function ClothesRail({
         0
       );
 
-      // 2. Garment detaches, tilts, shrinks and arcs down behind front edge of tote
+      // 2. Garment shrinks, lifts above the opening, then drops into the bag
       tl.to(
         arc,
         {
           t: 1,
-          duration: 0.72,
-          ease: 'power2.inOut',
-          onUpdate: () => {
-            const t = arc.t;
-            const inv = 1 - t;
-            const bx = inv * inv * startX + 2 * inv * t * ctrlX + t * t * endX;
-            const by = inv * inv * startY + 2 * inv * t * ctrlY + t * t * endY;
-            const rot = t < 0.45 ? -16 * (t / 0.45) : -16 + 19 * ((t - 0.45) / 0.55);
-            const sc = 1 + (endScale - 1) * t;
-            flyEl.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
-          },
+          duration: 0.9,
+          ease: 'power1.inOut',
+          onUpdate: () => moveIntoBag(flyEl, arc.t, from, bag),
         },
         0.16
       );
@@ -835,7 +816,7 @@ export default function ClothesRail({
           yoyo: true,
           repeat: 1,
         },
-        0.84
+        1.02
       );
 
       // 4. Mark added + bump tote count badge
@@ -846,7 +827,7 @@ export default function ClothesRail({
           if (slotEl) gsap.set(slotEl, { opacity: 1 });
         },
         null,
-        0.92
+        1.1
       );
 
       // 5. Drop tote bag back out of view with the garment inside
@@ -859,7 +840,7 @@ export default function ClothesRail({
           duration: 0.48,
           ease: 'power3.in',
         },
-        1.16
+        1.36
       );
 
       tl.to(
@@ -870,7 +851,7 @@ export default function ClothesRail({
           duration: 0.48,
           ease: 'power3.in',
         },
-        1.16
+        1.36
       );
 
       tl.call(() => {
