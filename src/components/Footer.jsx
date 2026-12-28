@@ -14,7 +14,7 @@ export default function Footer({ onSelectCategory, onPlaceholderLink }) {
     <footer className="site-footer">
       <div className="footer-grid">
         <div className="footer-brand-col">
-          <a href="#top" className="footer-brand-wordmark">
+          <a href="#home" className="footer-brand-wordmark">
             {SITE_CONFIG.brandName}
           </a>
           <p className="footer-meta">{SITE_CONFIG.location}</p>

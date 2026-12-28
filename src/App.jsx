@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { SITE_CONFIG } from './config.js';
 import Header from './components/Header.jsx';
+import Banner from './components/Banner.jsx';
+import Collection from './components/Collection.jsx';
 import ClothesRail from './components/ClothesRail.jsx';
 import ShopByCategory from './components/ShopByCategory.jsx';
 import ShopTheLook from './components/ShopTheLook.jsx';
@@ -102,6 +104,8 @@ export default function App() {
       />
 
       <main>
+        <Banner reducedMotion={reducedMotion} />
+
         <ClothesRail
           sectionRef={railSectionRef}
           reducedMotion={reducedMotion}
@@ -109,6 +113,8 @@ export default function App() {
           onGarmentAdded={handleGarmentAdded}
           onCursorChange={setCursorLabel}
         />
+
+        <Collection addedIds={addedIds} onGarmentAdded={handleGarmentAdded} />
 
         <ShopByCategory
           sectionRef={categorySectionRef}

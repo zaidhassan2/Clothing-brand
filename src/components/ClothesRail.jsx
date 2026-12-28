@@ -457,6 +457,11 @@ export default function ClothesRail({
       setAddPhase('idle');
       setSelectedId(garment.id);
       onCursorChange(null);
+      // the banner sits above the rail, so bring the whole rail into view
+      stage.closest('section')?.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
 
       // Wait one frame for lifted overlay & panel DOM to mount
       window.requestAnimationFrame(() => {

@@ -64,7 +64,7 @@ export default function Header({
   return (
     <>
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-        <a href="#top" className="brand-link">
+        <a href="#home" className="brand-link">
           {SITE_CONFIG.brandName}
         </a>
 
